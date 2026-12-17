@@ -62,6 +62,19 @@ public class Project3Test {
     }
 
     /**
+     * Test precedence().
+     */
+    @Test
+    public void testPrecedence() {
+        Project3 precedenceRunner = new Project3();
+        assertEquals(2, precedenceRunner.precedence("*"));
+        assertEquals(2, precedenceRunner.precedence("/"));
+        assertEquals(1, precedenceRunner.precedence("+"));
+        assertEquals(1, precedenceRunner.precedence("-"));
+        assertEquals(0, precedenceRunner.precedence("["));
+    }
+
+    /**
      * Test evaluatePostfix().
      */
     @Test
@@ -70,7 +83,7 @@ public class Project3Test {
         assertEquals(30, runner.evaluatePostfix(q));
 
         q = runner.infix2Postfix("10 + 20 * 2");
-        assertEquals(60, runner.evaluatePostfix(q));
+        assertEquals(50, runner.evaluatePostfix(q));
 
         q = runner.infix2Postfix("10 + (20 * 2)");
         assertEquals(50, runner.evaluatePostfix(q));
@@ -97,7 +110,7 @@ public class Project3Test {
     @Test(expected = IllegalArgumentException.class)
     public void testEvaluateInfix() {
         assertEquals(30, runner.evaluateInfix("10 + 20"));
-        assertEquals(60, runner.evaluateInfix("10 + 20 * 2"));
+        assertEquals(50, runner.evaluateInfix("10 + 20 * 2"));
         assertEquals(50, runner.evaluateInfix("10 + (20 * 2)"));
 
         runner.evaluateInfix("(10 - 2))");

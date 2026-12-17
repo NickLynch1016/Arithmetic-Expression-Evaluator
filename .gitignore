@@ -1,0 +1,11 @@
+
+# Compiled Java files
+bin/
+*.class
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# VS Code temporary files
+.vscode/.ropeproject/

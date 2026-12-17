@@ -76,23 +76,20 @@ public class Project3 implements ExpressionEvaluator {
         for (String word : tokenized) {
             if (word.matches("[a-zA-Z0-9]+")) {
                 newQueue.enqueue(word);
-            }
-
-            if (word.equals("(")) {
+            } else if (word.equals("(")) {
                 newStack.push(word);
-            }
-
-            if (word.equals(")")) {
+            } else if (word.equals(")")) {
                 while (!newStack.isEmpty() && !newStack.peek().equals("(")) {
                     newQueue.enqueue(newStack.pop());
                 }
+
                 if (!newStack.isEmpty()) {
                     newStack.pop();
                 }
-            }
-
-            else if ("+-*/^".contains(word)) {
-                while (!newStack.isEmpty() && !newStack.peek().equals("(")) {
+            } else if ("+-*/".contains(word)) {
+                while (!newStack.isEmpty()
+                        && !newStack.peek().equals("(")
+                        && precedence(newStack.peek()) >= precedence(word)) {
                     newQueue.enqueue(newStack.pop());
                 }
 
@@ -105,6 +102,25 @@ public class Project3 implements ExpressionEvaluator {
         }
 
         return newQueue;
+    }
+
+    /**
+     * Determine the precedence level of a mathematical operator.
+     * 
+     * @param operator the mathematical operator to evaluate.
+     * @return 2 for multiplication or division, 1 for addition or subtraction, and
+     *         0 for other operators.
+     */
+    public int precedence(String operator) {
+        if (operator.equals("*") || operator.equals("/")) {
+            return 2;
+        }
+
+        else if (operator.equals("+") || operator.equals("-")) {
+            return 1;
+        }
+
+        return 0;
     }
 
     /**
